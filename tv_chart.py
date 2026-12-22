@@ -350,4 +350,5 @@ def render(bars: pd.DataFrame, zones: pd.DataFrame, events: pd.DataFrame,
         .replace("__CHART_H__", str(height))
     )
     # The page is built only from this app's own data, never from user-supplied HTML.
-    st.iframe(html, height=height + 60)
+    # Extra room for the legend, which wraps to two or three lines on narrower screens.
+    st.iframe(html, height=height + 110)
